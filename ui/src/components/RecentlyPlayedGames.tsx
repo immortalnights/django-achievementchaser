@@ -7,6 +7,9 @@ import { useQuery } from "graphql-hooks"
 import { playerGames } from "@/api/documents"
 import { unwrapEdges } from "@/api/utils"
 
+const IMAGES_BASE_URL =
+    "https://shared.akamai.steamstatic.com/community_assets/public/images/apps"
+
 const RecentlyPlayedGame = ({
     player,
     ownedGame,
@@ -28,8 +31,8 @@ const RecentlyPlayedGame = ({
         <Link to={`/Player/${player}/Game/${game.id}`}>
             <BorderedImage
                 title={`${game.name} last played ${lastPlayed}`}
-                src={`http://media.steampowered.com/steamcommunity/public/images/apps/${game.id}/${game.imgIconUrl}.jpg`}
-                style={{ display: "block" }}
+                src={`${IMAGES_BASE_URL}/${game.id}/${game.imgIconUrl}.jpg`}
+                style={{ display: "block", width: "34px", height: "34px" }}
             />
         </Link>
     )
