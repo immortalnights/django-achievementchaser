@@ -2,16 +2,38 @@
 
 exports[`snapshot 1`] = `
 [
-  <img
-    src="https://shared.akamai.steamstatic.com/community_assets/images/apps/undefined/da371af592225df340dee76602a585d282197bc7.jpg"
-    style={
-      {
-        "display": "block",
-        "height": 32,
-        "width": 32,
+  <span
+    aria-label={null}
+    aria-labelledby={null}
+    className=""
+    data-mui-internal-clone-element={true}
+    onBlur={[Function]}
+    onFocus={[Function]}
+    onMouseLeave={[Function]}
+    onMouseOver={[Function]}
+    onTouchEnd={[Function]}
+    onTouchStart={[Function]}
+  >
+    <style
+      dangerouslySetInnerHTML={
+        {
+          "__html": ".css-mt3xud{box-shadow:0 8px 17px 2px rgba(0, 0, 0, 0.14),0 3px 14px 2px rgba(0, 0, 0, 0.12),0 5px 5px -3px rgba(0, 0, 0, 0.2);border:1px solid black;display:block;}",
+        }
       }
-    }
-  />,
+      data-emotion="css mt3xud"
+    />
+    <img
+      className="css-mt3xud"
+      src="https://shared.akamai.steamstatic.com/community_assets/images/apps/undefined/da371af592225df340dee76602a585d282197bc7.jpg"
+      style={
+        {
+          "display": "block",
+          "height": 32,
+          "width": 32,
+        }
+      }
+    />
+  </span>,
   <style
     dangerouslySetInnerHTML={
       {
@@ -33,16 +55,38 @@ exports[`snapshot 1`] = `
 
 exports[`snapshot 2`] = `
 [
-  <img
-    src="https://shared.akamai.steamstatic.com/community_assets/images/apps/undefined/e6241e91c24d64c878fbcc339cd542e1c7216d0d.jpg"
-    style={
-      {
-        "display": "block",
-        "height": 32,
-        "width": 32,
+  <span
+    aria-label={null}
+    aria-labelledby={null}
+    className=""
+    data-mui-internal-clone-element={true}
+    onBlur={[Function]}
+    onFocus={[Function]}
+    onMouseLeave={[Function]}
+    onMouseOver={[Function]}
+    onTouchEnd={[Function]}
+    onTouchStart={[Function]}
+  >
+    <style
+      dangerouslySetInnerHTML={
+        {
+          "__html": ".css-mt3xud{box-shadow:0 8px 17px 2px rgba(0, 0, 0, 0.14),0 3px 14px 2px rgba(0, 0, 0, 0.12),0 5px 5px -3px rgba(0, 0, 0, 0.2);border:1px solid black;display:block;}",
+        }
       }
-    }
-  />,
+      data-emotion="css mt3xud"
+    />
+    <img
+      className="css-mt3xud"
+      src="https://shared.akamai.steamstatic.com/community_assets/images/apps/undefined/e6241e91c24d64c878fbcc339cd542e1c7216d0d.jpg"
+      style={
+        {
+          "display": "block",
+          "height": 32,
+          "width": 32,
+        }
+      }
+    />
+  </span>,
   <style
     dangerouslySetInnerHTML={
       {

@@ -33,9 +33,10 @@ const GameAchievementSet = ({
             {achievements.slice(0, 2).map((item) => (
                 <AchievementIcon
                     key={`${game.id}-${item.id}`}
-                    game={game.id}
+                    game={game}
                     achievement={item}
                     unlocked={true}
+                    size="md"
                 />
             ))}
             {achievements.length > 2 && (
@@ -110,7 +111,6 @@ const GameGroupedAchievements = ({
                     display="flex"
                     alignItems="flex-start"
                     gap={1}
-                    wrap="wrap"
                     key={item.game.id}
                     paddingBottom={1}
                 >

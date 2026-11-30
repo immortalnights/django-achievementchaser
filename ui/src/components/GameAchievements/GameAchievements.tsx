@@ -211,6 +211,7 @@ const Achievement = ({
                 game={game}
                 achievement={achievement}
                 unlocked={unlocked}
+                size="md"
             />
 
             <AchievementDetails
@@ -224,6 +225,7 @@ const Achievement = ({
                     game={game}
                     achievement={achievement}
                     unlocked={!!player2Achievement?.datetime}
+                    size="md"
                 />
             ) : (
                 <AchievementGlobalPercentage achievement={achievement} />

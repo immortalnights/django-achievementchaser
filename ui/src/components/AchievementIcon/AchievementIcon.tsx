@@ -2,6 +2,7 @@ import { Typography, Tooltip } from "@mui/material"
 import dayjs from "dayjs"
 import { formatDate, getRelativeTime } from "@/dayjsUtilities"
 import { type AchievementImageSize, normalizeAchievementIconUrl } from "./utils"
+import BorderedImage from "../BorderedImage"
 
 export const AchievementImage = ({
     game,
@@ -22,7 +23,7 @@ export const AchievementImage = ({
     }
 
     return (
-        <img
+        <BorderedImage
             src={normalizeAchievementIconUrl(
                 game.id,
                 unlocked ? achievement.iconUrl : achievement.iconGrayUrl
@@ -33,9 +34,11 @@ export const AchievementImage = ({
 }
 
 const AchievementTitle = ({
+    game,
     achievement,
     unlockedDatetime,
 }: {
+    game: Pick<Game, "id" | "name">
     achievement: Achievement
     unlockedDatetime?: string
 }) => {
@@ -51,7 +54,9 @@ const AchievementTitle = ({
 
     return (
         <>
-            <Typography>{achievement.displayName}</Typography>
+            <Typography>
+                {game.name} - {achievement.displayName}
+            </Typography>
             {subTitle && <Typography fontSize="small">{subTitle}</Typography>}
         </>
     )
@@ -72,6 +77,7 @@ const AchievementIcon = ({
         <Tooltip
             title={
                 <AchievementTitle
+                    game={game}
                     achievement={achievement}
                     unlockedDatetime={
                         typeof unlocked === "string" ? unlocked : undefined
@@ -80,12 +86,14 @@ const AchievementIcon = ({
             }
             arrow
         >
-            <AchievementImage
-                game={game}
-                achievement={achievement}
-                unlocked={!!unlocked}
-                size={size}
-            />
+            <span>
+                <AchievementImage
+                    game={game}
+                    achievement={achievement}
+                    unlocked={!!unlocked}
+                    size={size}
+                />
+            </span>
         </Tooltip>
     )
 }

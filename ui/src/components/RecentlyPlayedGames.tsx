@@ -1,4 +1,4 @@
-import { Stack, Typography } from "@mui/material"
+import { Stack, Typography, Tooltip } from "@mui/material"
 import Link from "./Link"
 import { getRelativeTime } from "@/dayjsUtilities"
 import BorderedImage from "./BorderedImage"
@@ -28,13 +28,15 @@ const RecentlyPlayedGame = ({
     }
 
     return (
-        <Link to={`/Player/${player}/Game/${game.id}`}>
-            <BorderedImage
-                title={`${game.name} last played ${lastPlayed}`}
-                src={`${IMAGE_BASE_URL}/${game.id}/${game.imgIconUrl}.jpg`}
-                style={{ display: "block", width: "32px", height: "32px" }}
-            />
-        </Link>
+        <Tooltip title={`${game.name} last played ${lastPlayed}`} arrow>
+            <Link to={`/Player/${player}/Game/${game.id}`}>
+                <BorderedImage
+                    // title={`${game.name} last played ${lastPlayed}`}
+                    src={`${IMAGE_BASE_URL}/${game.id}/${game.imgIconUrl}.jpg`}
+                    style={{ display: "block", width: "32px", height: "32px" }}
+                />
+            </Link>
+        </Tooltip>
     )
 }
 
