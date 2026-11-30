@@ -3,7 +3,7 @@
 exports[`snapshot 1`] = `
 [
   <img
-    src="https://shared.akamai.steamstatic.com/community_assets/public/images/apps/da371af592225df340dee76602a585d282197bc7.jpg"
+    src="https://shared.akamai.steamstatic.com/community_assets/images/apps/undefined/da371af592225df340dee76602a585d282197bc7.jpg"
     style={
       {
         "display": "block",
@@ -34,7 +34,7 @@ exports[`snapshot 1`] = `
 exports[`snapshot 2`] = `
 [
   <img
-    src="https://shared.akamai.steamstatic.com/community_assets/public/images/apps/e6241e91c24d64c878fbcc339cd542e1c7216d0d.jpg"
+    src="https://shared.akamai.steamstatic.com/community_assets/images/apps/undefined/e6241e91c24d64c878fbcc339cd542e1c7216d0d.jpg"
     style={
       {
         "display": "block",
