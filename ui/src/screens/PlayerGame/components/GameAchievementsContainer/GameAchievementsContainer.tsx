@@ -38,6 +38,7 @@ const GameAchievementsContainer = ({
         } else {
             content = (
                 <GameAchievements
+                    game={game}
                     achievements={gameWithAchievements.achievements}
                 />
             )

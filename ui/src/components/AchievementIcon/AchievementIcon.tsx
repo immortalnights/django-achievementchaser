@@ -4,10 +4,12 @@ import { formatDate, getRelativeTime } from "@/dayjsUtilities"
 import { type AchievementImageSize, normalizeAchievementIconUrl } from "./utils"
 
 export const AchievementImage = ({
+    game,
     achievement,
     unlocked,
     size = "sm",
 }: {
+    game: Pick<Game, "id" | "name">
     achievement: Achievement
     unlocked: boolean
     size?: AchievementImageSize
@@ -22,6 +24,7 @@ export const AchievementImage = ({
     return (
         <img
             src={normalizeAchievementIconUrl(
+                game.id,
                 unlocked ? achievement.iconUrl : achievement.iconGrayUrl
             )}
             style={{ display: "block", width: sizePx, height: sizePx }}
@@ -55,11 +58,12 @@ const AchievementTitle = ({
 }
 
 const AchievementIcon = ({
+    game,
     achievement,
     unlocked = false,
     size = "sm",
 }: {
-    game: string
+    game: Pick<Game, "id" | "name">
     achievement: Achievement
     unlocked?: boolean | string
     size?: AchievementImageSize
@@ -77,6 +81,7 @@ const AchievementIcon = ({
             arrow
         >
             <AchievementImage
+                game={game}
                 achievement={achievement}
                 unlocked={!!unlocked}
                 size={size}

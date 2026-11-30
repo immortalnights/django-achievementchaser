@@ -14,7 +14,10 @@ const GameScreen = () => {
     return (
         <>
             <GameHeader game={game} />
-            <GameAchievements achievements={game.achievements ?? []} />
+            <GameAchievements
+                game={game}
+                achievements={game.achievements ?? []}
+            />
         </>
     )
 }

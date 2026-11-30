@@ -14,7 +14,7 @@ const UnlockedAchievementIcon = ({
     return (
         <Link to={`/Player/${player}/Game/${unlockedAchievement.game.id}`}>
             <AchievementIcon
-                game={unlockedAchievement.game.id}
+                game={unlockedAchievement.game}
                 achievement={unlockedAchievement.achievement}
                 unlocked={true}
                 size={size}

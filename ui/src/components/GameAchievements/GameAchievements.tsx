@@ -168,12 +168,14 @@ const AchievementGlobalPercentage = ({
 )
 
 const Achievement = ({
+    game,
     achievement,
     unlocked,
     compare,
     player1Achievement,
     player2Achievement,
 }: {
+    game: Game
     achievement: Achievement
     unlocked: boolean
     compare: boolean
@@ -205,7 +207,11 @@ const Achievement = ({
 
     return (
         <li style={{ display: "flex", margin: "0.25em 0" }}>
-            <AchievementImage achievement={achievement} unlocked={unlocked} />
+            <AchievementImage
+                game={game}
+                achievement={achievement}
+                unlocked={unlocked}
+            />
 
             <AchievementDetails
                 achievement={achievement}
@@ -215,6 +221,7 @@ const Achievement = ({
 
             {compare ? (
                 <AchievementImage
+                    game={game}
                     achievement={achievement}
                     unlocked={!!player2Achievement?.datetime}
                 />
@@ -226,10 +233,12 @@ const Achievement = ({
 }
 
 const GameAchievements = ({
+    game,
     achievements,
     player1Achievements,
     player2Achievements,
 }: {
+    game: Game
     achievements: Achievement[]
     player1Achievements?: PlayerUnlockedAchievement[]
     player2Achievements?: PlayerUnlockedAchievement[]
@@ -255,6 +264,7 @@ const GameAchievements = ({
             return (
                 <Achievement
                     key={achievement.id}
+                    game={game}
                     achievement={achievement}
                     unlocked={!player1Achievements || !!player1Achievement}
                     compare={!!player2Achievements}

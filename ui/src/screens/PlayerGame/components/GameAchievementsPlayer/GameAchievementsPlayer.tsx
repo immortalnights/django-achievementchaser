@@ -30,6 +30,7 @@ const GameAchievementsPlayer = ({
     } else {
         content = (
             <GameAchievements
+                game={game}
                 achievements={mutatedAchievements}
                 player1Achievements={player1Achievements}
             />

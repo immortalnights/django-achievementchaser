@@ -29,6 +29,7 @@ const GameAchievementsCompare = ({
 
     return (
         <GameAchievements
+            game={game}
             achievements={mutatedAchievements}
             player1Achievements={player1Achievements}
             player2Achievements={player2Achievements}
