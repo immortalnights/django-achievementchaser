@@ -1,7 +1,33 @@
 import { Typography, Tooltip } from "@mui/material"
 import dayjs from "dayjs"
 import { formatDate, getRelativeTime } from "@/dayjsUtilities"
-import BorderedImage from "../BorderedImage"
+import { type AchievementImageSize, normalizeAchievementIconUrl } from "./utils"
+
+export const AchievementImage = ({
+    achievement,
+    unlocked,
+    size = "sm",
+}: {
+    achievement: Achievement
+    unlocked: boolean
+    size?: AchievementImageSize
+}) => {
+    let sizePx = 32
+    if (size === "sm") {
+        sizePx = 32
+    } else {
+        sizePx = 64
+    }
+
+    return (
+        <img
+            src={normalizeAchievementIconUrl(
+                unlocked ? achievement.iconUrl : achievement.iconGrayUrl
+            )}
+            style={{ display: "block", width: sizePx, height: sizePx }}
+        />
+    )
+}
 
 const AchievementTitle = ({
     achievement,
@@ -30,15 +56,14 @@ const AchievementTitle = ({
 
 const AchievementIcon = ({
     achievement,
-    unlocked,
+    unlocked = false,
+    size = "sm",
 }: {
     game: string
     achievement: Achievement
     unlocked?: boolean | string
+    size?: AchievementImageSize
 }) => {
-    const getAchievementIcon = (unlocked: boolean, achievement: Achievement) =>
-        unlocked ? achievement.iconUrl : achievement.iconGrayUrl
-
     return (
         <Tooltip
             title={
@@ -51,15 +76,11 @@ const AchievementIcon = ({
             }
             arrow
         >
-            <div>
-                <BorderedImage
-                    src={getAchievementIcon(!!unlocked, achievement)}
-                    style={{
-                        width: 64,
-                        height: 64,
-                    }}
-                />
-            </div>
+            <AchievementImage
+                achievement={achievement}
+                unlocked={!!unlocked}
+                size={size}
+            />
         </Tooltip>
     )
 }

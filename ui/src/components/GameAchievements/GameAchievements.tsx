@@ -2,19 +2,7 @@ import { Box, Stack, SvgIconProps, Typography, styled } from "@mui/material"
 import { duration, formatDateTime, getRelativeTime } from "@/dayjsUtilities"
 import { Circle } from "@mui/icons-material"
 import { ReactNode, useState } from "react"
-
-const AchievementIcon = ({
-    achievement,
-    unlocked,
-}: {
-    achievement: Achievement
-    unlocked: boolean
-}) => (
-    <img
-        src={unlocked ? achievement.iconUrl : achievement.iconGrayUrl}
-        style={{ width: 64, height: 64 }}
-    />
-)
+import { AchievementImage } from "../AchievementIcon/AchievementIcon"
 
 const UnlockedAchievementRelative = ({
     unlockedAchievement,
@@ -217,7 +205,7 @@ const Achievement = ({
 
     return (
         <li style={{ display: "flex", margin: "0.25em 0" }}>
-            <AchievementIcon achievement={achievement} unlocked={unlocked} />
+            <AchievementImage achievement={achievement} unlocked={unlocked} />
 
             <AchievementDetails
                 achievement={achievement}
@@ -226,7 +214,7 @@ const Achievement = ({
             />
 
             {compare ? (
-                <AchievementIcon
+                <AchievementImage
                     achievement={achievement}
                     unlocked={!!player2Achievement?.datetime}
                 />
